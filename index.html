@@ -1,0 +1,1722 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="ExpatConnect helps expatriates settle in, thrive, connect, and build a fulfilling life abroad."
+  />
+
+  <title>ExpatConnect | Live. Work. Belong.</title>
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Corporate-style font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0B1F3A",
+            navy2: "#12315A",
+            blue: "#1769E0",
+            blueLight: "#EAF2FF",
+            teal: "#0FA6A6",
+            tealLight: "#E8FAF8",
+            gold: "#D8A62A",
+            goldLight: "#FFF7DF",
+            coral: "#F26B5B",
+            ink: "#172033",
+            muted: "#64748B",
+            surface: "#F5F8FC"
+          },
+
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          },
+
+          boxShadow: {
+            corporate: "0 20px 60px rgba(11,31,58,0.10)",
+            soft: "0 10px 35px rgba(11,31,58,0.08)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: #172033;
+    }
+
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(23,105,224,.18), transparent 30%),
+        radial-gradient(circle at 15% 80%, rgba(15,166,166,.12), transparent 30%),
+        linear-gradient(135deg, #f8fbff 0%, #eef5ff 45%, #ffffff 100%);
+    }
+
+    .hero-image-overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.98) 0%,
+          rgba(255,255,255,0.94) 35%,
+          rgba(255,255,255,0.55) 58%,
+          rgba(255,255,255,0.05) 100%
+        );
+    }
+
+    .nav-shadow {
+      box-shadow: 0 5px 25px rgba(11,31,58,.07);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #1769E0, #0FA6A6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .blue-gradient {
+      background: linear-gradient(135deg, #0B1F3A 0%, #123B72 55%, #1769E0 100%);
+    }
+
+    .teal-gradient {
+      background: linear-gradient(135deg, #087F80 0%, #0FA6A6 100%);
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #D8A62A 0%, #F0C65B 100%);
+    }
+
+    .card-hover {
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 50px rgba(11,31,58,.12);
+      border-color: rgba(23,105,224,.25);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .fade-up {
+      animation: fadeUp .8s ease-out both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .number-circle {
+      box-shadow: 0 8px 25px rgba(23,105,224,.20);
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl nav-shadow">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="h-20 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3">
+
+          <div
+            class="w-11 h-11 rounded-xl blue-gradient flex items-center justify-center text-white text-xl shadow-lg"
+          >
+            🌍
+          </div>
+
+          <div>
+            <div class="font-extrabold text-xl tracking-tight text-navy">
+              Expat<span class="text-blue">Connect</span>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.18em] text-muted font-semibold">
+              Live. Work. Belong.
+            </div>
+          </div>
+
+        </a>
+
+
+        <!-- Desktop navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+
+          <a href="#home" class="hover:text-blue transition">Home</a>
+          <a href="#about" class="hover:text-blue transition">About</a>
+          <a href="#services" class="hover:text-blue transition">Services</a>
+          <a href="#how-it-works" class="hover:text-blue transition">How It Works</a>
+          <a href="#journey" class="hover:text-blue transition">Your Journey</a>
+          <a href="#testimonials" class="hover:text-blue transition">Stories</a>
+          <a href="#contact" class="hover:text-blue transition">Contact</a>
+
+        </nav>
+
+
+        <!-- CTA -->
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy text-white text-sm font-bold hover:bg-blue transition shadow-lg"
+        >
+          Join Our Community
+          <span>→</span>
+        </a>
+
+
+        <!-- Mobile menu button -->
+        <button
+          id="menuButton"
+          class="lg:hidden p-2 rounded-lg hover:bg-slate-100"
+          aria-label="Open navigation menu"
+        >
+          <svg
+            class="w-6 h-6 text-navy"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+      </div>
+
+
+      <!-- Mobile navigation -->
+      <div id="mobileMenu" class="mobile-menu lg:hidden pb-6">
+
+        <nav class="flex flex-col gap-4 text-sm font-semibold">
+
+          <a href="#home" class="mobile-link">Home</a>
+          <a href="#about" class="mobile-link">About</a>
+          <a href="#services" class="mobile-link">Services</a>
+          <a href="#how-it-works" class="mobile-link">How It Works</a>
+          <a href="#journey" class="mobile-link">Your Journey</a>
+          <a href="#testimonials" class="mobile-link">Stories</a>
+          <a href="#contact" class="mobile-link">Contact</a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+
+  <main id="home">
+
+    <section class="relative min-h-[720px] pt-20 overflow-hidden hero-gradient">
+
+      <!-- Hero image -->
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="
+          background-image:
+          url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=2200&q=90');
+        "
+      ></div>
+
+      <div class="absolute inset-0 hero-image-overlay"></div>
+
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 min-h-[700px] flex items-center">
+
+        <div class="max-w-2xl py-20 fade-up">
+
+          <!-- Eyebrow -->
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-blue/10 shadow-sm text-sm font-bold text-blue mb-7"
+          >
+            <span class="w-2 h-2 rounded-full bg-teal"></span>
+            A smarter way to live abroad
+          </div>
+
+
+          <!-- Main headline -->
+          <h1
+            class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.03] tracking-tight text-navy"
+          >
+            Your New Home.
+            <br />
+            <span class="gradient-text">
+              Your Global Family.
+            </span>
+          </h1>
+
+
+          <p class="mt-7 text-xl sm:text-2xl leading-relaxed text-slate-700 max-w-xl">
+            Helping expatriates settle in, thrive, connect, and build a
+            meaningful life —
+            <strong class="text-navy">anywhere in the world.</strong>
+          </p>
+
+
+          <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 max-w-xl">
+            From practical relocation guidance to community connections and
+            remote-work resources, ExpatConnect brings the information,
+            people, and support you need into one welcoming global community.
+          </p>
+
+
+          <!-- CTA buttons -->
+          <div class="mt-9 flex flex-col sm:flex-row gap-4">
+
+            <a
+              href="#contact"
+              class="inline-flex justify-center items-center gap-3 px-7 py-4 rounded-xl bg-blue text-white font-bold hover:bg-navy transition shadow-xl shadow-blue/20"
+            >
+              Get Started
+              <span>→</span>
+            </a>
+
+            <a
+              href="#how-it-works"
+              class="inline-flex justify-center items-center px-7 py-4 rounded-xl bg-white border border-slate-200 text-navy font-bold hover:border-blue hover:text-blue transition shadow-sm"
+            >
+              See How It Works
+            </a>
+
+          </div>
+
+
+          <!-- Trust indicators -->
+          <div class="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-600 font-medium">
+
+            <div class="flex items-center gap-2">
+              <span class="text-teal">✓</span>
+              Practical resources
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-teal">✓</span>
+              Global connections
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-teal">✓</span>
+              Community support
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+
+    <section id="about" class="py-24 sm:py-28 bg-white">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <div>
+
+            <p class="text-sm uppercase tracking-[0.2em] font-bold text-blue">
+              Why ExpatConnect
+            </p>
+
+            <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-navy">
+              Moving abroad is exciting.
+              <span class="gradient-text">
+                Doing it alone doesn't have to be.
+              </span>
+            </h2>
+
+            <p class="mt-6 text-lg leading-relaxed text-slate-600">
+              Relocating to another country involves much more than booking a
+              flight and finding a place to live. Newcomers often need to
+              understand unfamiliar systems, build professional networks,
+              discover local services, and find a sense of belonging.
+            </p>
+
+            <p class="mt-5 text-lg leading-relaxed text-slate-600">
+              ExpatConnect is designed to bring these pieces together. We
+              create a practical, welcoming environment where expatriates can
+              find useful information, exchange experiences, meet people, and
+              discover opportunities to make their new home feel like home.
+            </p>
+
+            <a
+              href="#services"
+              class="inline-flex mt-8 items-center gap-2 text-blue font-bold hover:text-navy transition"
+            >
+              Explore our resources
+              <span>→</span>
+            </a>
+
+          </div>
+
+
+          <!-- Highlight cards -->
+          <div class="grid sm:grid-cols-2 gap-5">
+
+            <div class="rounded-3xl p-7 bg-blueLight border border-blue/10">
+
+              <div class="text-3xl">🧭</div>
+
+              <h3 class="mt-5 text-xl font-bold text-navy">
+                Navigate
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Understand the practical realities of your destination and
+                make decisions with greater confidence.
+              </p>
+
+            </div>
+
+
+            <div class="rounded-3xl p-7 bg-tealLight border border-teal/10 sm:mt-8">
+
+              <div class="text-3xl">🤝</div>
+
+              <h3 class="mt-5 text-xl font-bold text-navy">
+                Connect
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Build relationships with fellow expatriates, local residents,
+                professionals, and organizations.
+              </p>
+
+            </div>
+
+
+            <div class="rounded-3xl p-7 bg-goldLight border border-gold/10">
+
+              <div class="text-3xl">💼</div>
+
+              <h3 class="mt-5 text-xl font-bold text-navy">
+                Grow
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Discover resources that support your career, business,
+                productivity, and professional development.
+              </p>
+
+            </div>
+
+
+            <div class="rounded-3xl p-7 bg-slate-50 border border-slate-200 sm:mt-8">
+
+              <div class="text-3xl">🌱</div>
+
+              <h3 class="mt-5 text-xl font-bold text-navy">
+                Belong
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Create routines, friendships, and experiences that help you
+                build a fulfilling life in your new environment.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SERVICES
+    ====================================================== -->
+
+    <section id="services" class="py-24 sm:py-28 bg-surface">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="max-w-3xl mx-auto text-center">
+
+          <p class="text-sm uppercase tracking-[0.2em] font-bold text-teal">
+            What We Offer
+          </p>
+
+          <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-navy">
+            One Community.
+            <span class="gradient-text">Many Ways to Thrive.</span>
+          </h2>
+
+          <p class="mt-5 text-lg text-slate-600 leading-relaxed">
+            ExpatConnect brings together the practical and social resources
+            that make international living easier, more productive, and more
+            rewarding.
+          </p>
+
+        </div>
+
+
+        <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="w-14 h-14 rounded-2xl bg-blueLight flex items-center justify-center text-2xl">
+              📍
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-navy">
+              Relocation Support
+            </h3>
+
+            <p class="mt-3 text-slate-600 leading-relaxed">
+              Get organized guidance for the practical aspects of moving,
+              including housing, local services, documentation, banking, and
+              settling into everyday life.
+            </p>
+
+          </article>
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="w-14 h-14 rounded-2xl bg-tealLight flex items-center justify-center text-2xl">
+              👥
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-navy">
+              Community & Networking
+            </h3>
+
+            <p class="mt-3 text-slate-600 leading-relaxed">
+              Meet people who understand the expatriate experience and create
+              meaningful relationships with professionals, entrepreneurs, and
+              local communities.
+            </p>
+
+          </article>
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="w-14 h-14 rounded-2xl bg-goldLight flex items-center justify-center text-2xl">
+              💻
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-navy">
+              Remote Work Resources
+            </h3>
+
+            <p class="mt-3 text-slate-600 leading-relaxed">
+              Find ideas and resources for remote work, digital tools,
+              coworking environments, productivity, and location-independent
+              careers.
+            </p>
+
+          </article>
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center text-2xl">
+              ❤️
+            </div>
+
+            <h3 class="mt-6 text-xl font-bold text-navy">
+              Lifestyle & Well-being
+            </h3>
+
+            <p class="mt-3 text-slate-600 leading-relaxed">
+              Discover ways to develop healthy routines, explore your
+              surroundings, meet people, and create a balanced lifestyle
+              abroad.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         HOW IT WORKS — NEW SECTION 1
+    ====================================================== -->
+
+    <section id="how-it-works" class="py-24 sm:py-28 bg-white">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <div>
+
+            <p class="text-sm uppercase tracking-[0.2em] font-bold text-gold">
+              How It Works
+            </p>
+
+            <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-navy">
+              From uncertainty
+              <span class="gradient-text">to belonging.</span>
+            </h2>
+
+            <p class="mt-6 text-lg text-slate-600 leading-relaxed">
+              ExpatConnect is built around a simple idea: moving abroad should
+              become easier when you have the right information and the right
+              people around you.
+            </p>
+
+            <p class="mt-5 text-lg text-slate-600 leading-relaxed">
+              Whether you are preparing for an international move, have just
+              arrived, or have been abroad for years, our approach helps you
+              identify what you need, discover relevant resources, and connect
+              with a community that understands the journey.
+            </p>
+
+          </div>
+
+
+          <!-- Steps -->
+          <div class="space-y-6">
+
+
+            <div class="flex gap-5 p-6 rounded-3xl bg-blueLight border border-blue/10">
+
+              <div class="number-circle flex-shrink-0 w-12 h-12 rounded-full bg-blue text-white flex items-center justify-center font-extrabold">
+                01
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold text-navy">
+                  Discover what you need
+                </h3>
+
+                <p class="mt-2 text-slate-600 leading-relaxed">
+                  Identify the practical, professional, and social challenges
+                  that matter most to you and your move.
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="flex gap-5 p-6 rounded-3xl bg-tealLight border border-teal/10">
+
+              <div class="number-circle flex-shrink-0 w-12 h-12 rounded-full bg-teal text-white flex items-center justify-center font-extrabold">
+                02
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold text-navy">
+                  Explore resources & connections
+                </h3>
+
+                <p class="mt-2 text-slate-600 leading-relaxed">
+                  Access useful guidance while discovering people and
+                  communities that can help you move forward.
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="flex gap-5 p-6 rounded-3xl bg-goldLight border border-gold/10">
+
+              <div class="number-circle flex-shrink-0 w-12 h-12 rounded-full bg-gold text-white flex items-center justify-center font-extrabold">
+                03
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold text-navy">
+                  Build your life abroad
+                </h3>
+
+                <p class="mt-2 text-slate-600 leading-relaxed">
+                  Turn information into action and create the professional,
+                  social, and personal foundation you need to thrive.
+                </p>
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         IMAGE / BENEFITS
+    ====================================================== -->
+
+    <section class="py-20 bg-surface">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="grid lg:grid-cols-3 gap-3 overflow-hidden rounded-[2rem] shadow-corporate">
+
+
+          <div class="relative h-[450px] group overflow-hidden">
+
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=90"
+              alt="Professional working remotely"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent"></div>
+
+            <div class="absolute bottom-0 p-8 text-white">
+
+              <div class="text-3xl">🌐</div>
+
+              <h3 class="mt-3 text-2xl font-bold">
+                Work From Anywhere
+              </h3>
+
+              <p class="mt-2 text-white/80">
+                Build a productive career while embracing the flexibility of
+                international living.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="relative h-[450px] group overflow-hidden">
+
+            <img
+              src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=90"
+              alt="Friends connecting"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent"></div>
+
+            <div class="absolute bottom-0 p-8 text-white">
+
+              <div class="text-3xl">🤝</div>
+
+              <h3 class="mt-3 text-2xl font-bold">
+                Build Your Community
+              </h3>
+
+              <p class="mt-2 text-white/80">
+                Find people who share your experiences, interests, and
+                ambitions.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="relative h-[450px] group overflow-hidden">
+
+            <img
+              src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=90"
+              alt="Business professional using laptop"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent"></div>
+
+            <div class="absolute bottom-0 p-8 text-white">
+
+              <div class="text-3xl">🚀</div>
+
+              <h3 class="mt-3 text-2xl font-bold">
+                Keep Growing
+              </h3>
+
+              <p class="mt-2 text-white/80">
+                Discover opportunities that help your personal and
+                professional life continue moving forward.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         YOUR JOURNEY — NEW SECTION 2
+    ====================================================== -->
+
+    <section id="journey" class="py-24 sm:py-28 bg-white">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center max-w-3xl mx-auto">
+
+          <p class="text-sm uppercase tracking-[0.2em] font-bold text-blue">
+            Your Journey
+          </p>
+
+          <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-navy">
+            Support for every stage of
+            <span class="gradient-text">international living.</span>
+          </h2>
+
+          <p class="mt-5 text-lg text-slate-600 leading-relaxed">
+            Your needs change as your experience abroad evolves. ExpatConnect
+            is designed to remain useful throughout the journey — from your
+            first idea of moving overseas to building a life that feels truly
+            established.
+          </p>
+
+        </div>
+
+
+        <div class="mt-16 grid md:grid-cols-3 gap-6">
+
+
+          <!-- Before moving -->
+          <div class="relative rounded-3xl p-8 border border-slate-200 bg-white card-hover">
+
+            <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl bg-blue"></div>
+
+            <span class="inline-flex px-3 py-1 rounded-full bg-blueLight text-blue text-xs font-bold uppercase tracking-wider">
+              Stage 01
+            </span>
+
+            <h3 class="mt-6 text-2xl font-bold text-navy">
+              Before You Move
+            </h3>
+
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              Planning an international move can involve dozens of decisions.
+              ExpatConnect helps you organize the questions that matter before
+              you leave, from understanding your destination to preparing for
+              housing, work, finances, and daily life.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+
+              <li class="flex gap-2">
+                <span class="text-blue font-bold">✓</span>
+                Destination preparation
+              </li>
+
+              <li class="flex gap-2">
+                <span class="text-blue font-bold">✓</span>
+                Relocation planning
+              </li>
+
+              <li class="flex gap-2">
+                <span class="text-blue font-bold">✓</span>
+                Career & remote-work considerations
+              </li>
+
+            </ul>
+
+          </div>
+
+
+          <!-- Newly arrived -->
+          <div class="relative rounded-3xl p-8 border border-slate-200 bg-white card-hover">
+
+            <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl bg-teal"></div>
+
+            <span class="inline-flex px-3 py-1 rounded-full bg-tealLight text-teal text-xs font-bold uppercase tracking-wider">
+              Stage 02
+            </span>
+
+            <h3 class="mt-6 text-2xl font-bold text-navy">
+              Newly Arrived
+            </h3>
+
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              The first few months can be exciting and challenging at the same
+              time. Having accessible information and people to turn to can
+              help reduce uncertainty and make your new environment easier to
+              navigate.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+
+              <li class="flex gap-2">
+                <span class="text-teal font-bold">✓</span>
+                Local resources
+              </li>
+
+              <li class="flex gap-2">
+                <span class="text-teal font-bold">✓</span>
+                Community connections
+              </li>
+
+              <li class="flex gap-2">
+                <span class="text-teal font-bold">✓</span>
+                Everyday-life guidance
+              </li>
+
+            </ul>
+
+          </div>
+
+
+          <!-- Established -->
+          <div class="relative rounded-3xl p-8 border border-slate-200 bg-white card-hover">
+
+            <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl bg-gold"></div>
+
+            <span class="inline-flex px-3 py-1 rounded-full bg-goldLight text-gold text-xs font-bold uppercase tracking-wider">
+              Stage 03
+            </span>
+
+            <h3 class="mt-6 text-2xl font-bold text-navy">
+              Established Abroad
+            </h3>
+
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              International living is not only about settling in. It is also
+              about continuing to grow. Stay connected, discover new
+              opportunities, support others, and keep creating meaningful
+              experiences wherever you live.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+
+              <li class="flex gap-2">
+                <span class="text-gold font-bold">✓</span>
+                Professional networking
+              </li>
+
+              <li class="flex gap-2">
+                <span class="text-gold font-bold">✓</span>
+                Lifestyle inspiration
+              </li>
+
+              <li class="flex gap-2">
+                <span class="text-gold font-bold">✓</span>
+                Community leadership
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         STATS
+    ====================================================== -->
+
+    <section class="py-20 blue-gradient text-white">
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center max-w-2xl mx-auto">
+
+          <p class="text-sm uppercase tracking-[0.2em] font-bold text-blue-100">
+            A Global Mindset
+          </p>
+
+          <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold">
+            International living works better when we connect.
+          </h2>
+
+        </div>
+
+
+        <div class="mt-14 grid sm:grid-cols-3 gap-10 text-center">
+
+          <div>
+            <div class="text-5xl font-extrabold">100%</div>
+            <p class="mt-2 text-white/70">Community-focused</p>
+          </div>
+
+          <div>
+            <div class="text-5xl font-extrabold">🌎</div>
+            <p class="mt-2 text-white/70">Built for global living</p>
+          </div>
+
+          <div>
+            <div class="text-5xl font-extrabold">24/7</div>
+            <p class="mt-2 text-white/70">Connection wherever you are</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         TESTIMONIALS
+    ====================================================== -->
+
+    <section id="testimonials" class="py-24 sm:py-28 bg-surface">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center">
+
+          <p class="text-sm uppercase tracking-[0.2em] font-bold text-gold">
+            Community Voices
+          </p>
+
+          <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-navy">
+            Real Stories from
+            <span class="gradient-text">Global Citizens</span>
+          </h2>
+
+        </div>
+
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="text-gold text-5xl font-serif leading-none">
+              “
+            </div>
+
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              ExpatConnect made my move feel much less overwhelming. Having
+              practical information and a community to turn to made a huge
+              difference.
+            </p>
+
+            <div class="mt-7 flex items-center gap-4">
+
+              <div class="w-12 h-12 rounded-full bg-blue text-white flex items-center justify-center font-bold">
+                SL
+              </div>
+
+              <div>
+                <div class="font-bold text-navy">Sophie L.</div>
+                <div class="text-sm text-slate-500">Digital Nomad</div>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="text-teal text-5xl font-serif leading-none">
+              “
+            </div>
+
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              I found useful resources, new professional connections, and
+              friendships that helped my new city start feeling like home.
+            </p>
+
+            <div class="mt-7 flex items-center gap-4">
+
+              <div class="w-12 h-12 rounded-full bg-teal text-white flex items-center justify-center font-bold">
+                MT
+              </div>
+
+              <div>
+                <div class="font-bold text-navy">Marc T.</div>
+                <div class="text-sm text-slate-500">Entrepreneur</div>
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <article class="bg-white rounded-3xl p-8 border border-slate-100 card-hover">
+
+            <div class="text-gold text-5xl font-serif leading-none">
+              “
+            </div>
+
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              The resources helped me save time and avoid unnecessary stress.
+              More importantly, it gave me a sense that I wasn't navigating
+              everything alone.
+            </p>
+
+            <div class="mt-7 flex items-center gap-4">
+
+              <div class="w-12 h-12 rounded-full bg-gold text-white flex items-center justify-center font-bold">
+                PK
+              </div>
+
+              <div>
+                <div class="font-bold text-navy">Priya K.</div>
+                <div class="text-sm text-slate-500">Marketing Specialist</div>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FINAL CTA
+    ====================================================== -->
+
+    <section class="py-24 bg-white">
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <div class="relative overflow-hidden rounded-[2rem] blue-gradient px-7 py-16 sm:px-14 text-center shadow-corporate">
+
+          <div class="absolute -top-32 -right-32 w-80 h-80 rounded-full border border-white/10"></div>
+
+          <div class="absolute -bottom-40 -left-32 w-96 h-96 rounded-full border border-white/10"></div>
+
+          <div class="relative">
+
+            <p class="text-gold font-bold uppercase tracking-[0.2em] text-sm">
+              Your next chapter starts here
+            </p>
+
+            <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-white">
+              Wherever you go,
+              <br />
+              you don't have to go alone.
+            </h2>
+
+            <p class="mt-5 text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
+              Join a growing community built around practical support,
+              meaningful connections, professional opportunity, and the simple
+              belief that everyone deserves to feel at home.
+            </p>
+
+            <a
+              href="#contact"
+              class="inline-flex mt-8 px-8 py-4 rounded-xl gold-gradient text-navy font-extrabold hover:scale-105 transition shadow-xl"
+            >
+              Join ExpatConnect
+              <span class="ml-2">→</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTACT
+    ====================================================== -->
+
+    <section id="contact" class="py-24 sm:py-28 bg-surface">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+
+          <!-- Contact information -->
+          <div>
+
+            <p class="text-sm uppercase tracking-[0.2em] font-bold text-teal">
+              Get In Touch
+            </p>
+
+            <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold text-navy">
+              Let's build a more connected
+              <span class="gradient-text">world together.</span>
+            </h2>
+
+            <p class="mt-6 text-lg text-slate-600 leading-relaxed">
+              Have questions, ideas, partnership opportunities, or simply want
+              to learn more? We'd love to hear from you.
+            </p>
+
+
+            <div class="mt-10 space-y-6">
+
+
+              <div class="flex gap-4 items-center">
+
+                <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm text-xl">
+                  ✉️
+                </div>
+
+                <div>
+                  <div class="text-sm text-muted">Email</div>
+
+                  <a
+                    href="mailto:albubua11@gmail.com"
+                    class="font-bold text-navy hover:text-blue transition"
+                  >
+                    albubua11@gmail.com
+                  </a>
+                </div>
+
+              </div>
+
+
+              <div class="flex gap-4 items-center">
+
+                <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm text-xl">
+                  🌎
+                </div>
+
+                <div>
+                  <div class="text-sm text-muted">Community</div>
+
+                  <div class="font-bold text-navy">
+                    Global Community, Local Support
+                  </div>
+                </div>
+
+              </div>
+
+
+              <div class="flex gap-4 items-center">
+
+                <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm text-xl">
+                  💡
+                </div>
+
+                <div>
+                  <div class="text-sm text-muted">We welcome</div>
+
+                  <div class="font-bold text-navy">
+                    Questions, ideas & collaborations
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Small callout -->
+            <div class="mt-10 p-6 rounded-2xl bg-navy text-white">
+
+              <div class="flex gap-4">
+
+                <div class="text-2xl">✨</div>
+
+                <div>
+                  <h3 class="font-bold">
+                    Have an idea for the community?
+                  </h3>
+
+                  <p class="mt-2 text-sm text-white/70 leading-relaxed">
+                    Tell us what would make international living easier for
+                    you. Your feedback can help shape the future of
+                    ExpatConnect.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Contact form -->
+          <div class="bg-white rounded-[2rem] p-6 sm:p-9 shadow-corporate border border-slate-100">
+
+            <!--
+              ===================================================
+              CONTACT FORM ENDPOINT
+              ===================================================
+
+              Replace:
+
+              YOUR_ENDPOINT_HERE
+
+              with the endpoint you provide.
+
+              Example:
+
+              action="https://yourwebsite.com/api/contact"
+
+              ===================================================
+            -->
+
+            <form
+              id="contactForm"
+              action="YOUR_ENDPOINT_HERE"
+              method="POST"
+              class="space-y-5"
+            >
+
+
+              <div class="grid sm:grid-cols-2 gap-5">
+
+
+                <div>
+
+                  <label
+                    for="name"
+                    class="block text-sm font-bold text-navy mb-2"
+                  >
+                    Full Name *
+                  </label>
+
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue focus:ring-4 focus:ring-blue/10 outline-none transition"
+                  />
+
+                </div>
+
+
+                <div>
+
+                  <label
+                    for="email"
+                    class="block text-sm font-bold text-navy mb-2"
+                  >
+                    Email Address *
+                  </label>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue focus:ring-4 focus:ring-blue/10 outline-none transition"
+                  />
+
+                </div>
+
+              </div>
+
+
+              <div>
+
+                <label
+                  for="subject"
+                  class="block text-sm font-bold text-navy mb-2"
+                >
+                  Subject *
+                </label>
+
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="How can we help?"
+                  class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue focus:ring-4 focus:ring-blue/10 outline-none transition"
+                />
+
+              </div>
+
+
+              <div>
+
+                <label
+                  for="message"
+                  class="block text-sm font-bold text-navy mb-2"
+                >
+                  Message *
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="6"
+                  required
+                  placeholder="Tell us a little more..."
+                  class="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue focus:ring-4 focus:ring-blue/10 outline-none transition resize-none"
+                ></textarea>
+
+              </div>
+
+
+              <button
+                id="submitButton"
+                type="submit"
+                class="w-full py-4 rounded-xl bg-navy text-white font-bold hover:bg-blue transition shadow-lg flex items-center justify-center gap-2"
+              >
+
+                <span id="submitText">
+                  Send Message
+                </span>
+
+                <span id="submitArrow">
+                  →
+                </span>
+
+              </button>
+
+
+              <div
+                id="formMessage"
+                class="hidden rounded-xl px-4 py-3 text-sm"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+
+              <p class="text-center text-xs text-slate-500">
+                🔒 Your information is safe with us. We respect your privacy.
+              </p>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="bg-navy text-white">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14">
+
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+
+        <div class="lg:col-span-2">
+
+          <div class="text-2xl font-extrabold">
+            Expat<span class="text-blue">Connect</span>
+          </div>
+
+          <p class="mt-4 max-w-md text-white/60 leading-relaxed">
+            Helping expatriates live, work, connect, and belong — wherever
+            life takes them.
+          </p>
+
+          <a
+            href="mailto:albubua11@gmail.com"
+            class="inline-block mt-5 text-gold hover:text-white transition font-semibold"
+          >
+            albubua11@gmail.com
+          </a>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="font-bold mb-4">
+            Explore
+          </h3>
+
+          <div class="space-y-3 text-sm text-white/60">
+
+            <a href="#about" class="block hover:text-white transition">
+              About
+            </a>
+
+            <a href="#services" class="block hover:text-white transition">
+              Services
+            </a>
+
+            <a href="#how-it-works" class="block hover:text-white transition">
+              How It Works
+            </a>
+
+            <a href="#journey" class="block hover:text-white transition">
+              Your Journey
+            </a>
+
+            <a href="#testimonials" class="block hover:text-white transition">
+              Community Stories
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="font-bold mb-4">
+            Connect
+          </h3>
+
+          <div class="space-y-3 text-sm text-white/60">
+
+            <a href="#contact" class="block hover:text-white transition">
+              Contact Us
+            </a>
+
+            <a
+              href="mailto:albubua11@gmail.com"
+              class="block hover:text-white transition"
+            >
+              Email
+            </a>
+
+            <a href="#home" class="block hover:text-white transition">
+              Back to Top ↑
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="border-t border-white/10 mt-12 pt-7 flex flex-col sm:flex-row justify-between gap-4 text-sm text-white/40">
+
+        <div>
+          © <span id="year"></span> ExpatConnect. All rights reserved.
+        </div>
+
+        <div>
+          Live. Work. Belong.
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script>
+
+    /* -------------------------------
+       Mobile navigation
+    -------------------------------- */
+
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuButton.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+      });
+
+    });
+
+
+    /* -------------------------------
+       Current year
+    -------------------------------- */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    /* -------------------------------
+       Contact form
+    -------------------------------- */
+
+    const form = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    const submitButton =
+      document.getElementById("submitButton");
+
+    const submitText =
+      document.getElementById("submitText");
+
+    const submitArrow =
+      document.getElementById("submitArrow");
+
+
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+
+      /* Check whether endpoint has been added */
+
+      if (
+        !form.action ||
+        form.action.includes("YOUR_ENDPOINT_HERE")
+      ) {
+
+        formMessage.className =
+          "rounded-xl px-4 py-3 text-sm bg-yellow-50 text-yellow-800 border border-yellow-200";
+
+        formMessage.textContent =
+          "The contact form is ready. Please add your form endpoint to the HTML before publishing.";
+
+        return;
+
+      }
+
+
+      /* Loading state */
+
+      submitButton.disabled = true;
+
+      submitButton.classList.add(
+        "opacity-70",
+        "cursor-not-allowed"
+      );
+
+      submitText.textContent = "Sending...";
+      submitArrow.textContent = "•";
+
+
+      const formData = new FormData(form);
+
+
+      try {
+
+        const response = await fetch(
+          form.action,
+          {
+            method: "POST",
+            body: formData,
+            headers: {
+              "Accept": "application/json"
+            }
+          }
+        );
+
+
+        if (!response.ok) {
+          throw new Error("Form submission failed.");
+        }
+
+
+        /* Success */
+
+        formMessage.className =
+          "rounded-xl px-4 py-3 text-sm bg-green-50 text-green-700 border border-green-200";
+
+        formMessage.textContent =
+          "Thank you! Your message has been sent successfully.";
+
+        form.reset();
+
+
+      } catch (error) {
+
+        /* Error */
+
+        formMessage.className =
+          "rounded-xl px-4 py-3 text-sm bg-red-50 text-red-700 border border-red-200";
+
+        formMessage.textContent =
+          "Something went wrong. Please email us directly at albubua11@gmail.com.";
+
+      } finally {
+
+        submitButton.disabled = false;
+
+        submitButton.classList.remove(
+          "opacity-70",
+          "cursor-not-allowed"
+        );
+
+        submitText.textContent = "Send Message";
+        submitArrow.textContent = "→";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
